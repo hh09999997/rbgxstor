@@ -1,18 +1,29 @@
+# ==============================================
+# ⚙️ إعدادات مشروع Django - rbgx
+# ==============================================
+
 from pathlib import Path
+import os
 
-
+# ----------------------------------------------
+# 📍 المسار الأساسي للمشروع
+# ----------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+# ----------------------------------------------
+# 🔐 مفاتيح الأمان
+# ----------------------------------------------
 SECRET_KEY = 'django-insecure-=z9#3a7fi2-(2avvg@a*m3)i#m8tp1n9)8we8@+dmnekcrlj!5'
-
 DEBUG = True
-
 ALLOWED_HOSTS = []
 
 
+# ----------------------------------------------
+# 🧩 التطبيقات المثبتة
+# ----------------------------------------------
 INSTALLED_APPS = [
-
+    # 🧱 تطبيقات Django الأساسية
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -20,16 +31,19 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
- #   'store',       # تطبيق المتجر الإلكتروني
-    'accounts',    # تطبيق الحسابات والمستخدمين
-    'dashboard',
+    # 🧩 تطبيقات المشروع
+    'accounts',      # إدارة المستخدمين والحسابات
+    'dashboard',     # لوحة التحكم والتحليلات
 ]
 
 
+# ----------------------------------------------
+# 🧱 الطبقات الوسيطة (Middleware)
+# ----------------------------------------------
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.locale.LocaleMiddleware',  # لتفعيل الترجمة
+    'django.middleware.locale.LocaleMiddleware',  # دعم الترجمة
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -38,15 +52,23 @@ MIDDLEWARE = [
 ]
 
 
+# ----------------------------------------------
+# 🌐 إعدادات العناوين (URLs)
+# ----------------------------------------------
 ROOT_URLCONF = 'rbgx.urls'
 
+
+# ----------------------------------------------
+# 🖼️ إعدادات القوالب (Templates)
+# ----------------------------------------------
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],  # لتخزين القوالب العامة هنا
+        'DIRS': [BASE_DIR / 'templates'],   # مجلد القوالب العام
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -55,9 +77,16 @@ TEMPLATES = [
     },
 ]
 
+
+# ----------------------------------------------
+# 🚀 إعداد WSGI
+# ----------------------------------------------
 WSGI_APPLICATION = 'rbgx.wsgi.application'
 
 
+# ----------------------------------------------
+# 🗄️ إعداد قاعدة البيانات (SQLite مؤقتًا)
+# ----------------------------------------------
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -66,35 +95,51 @@ DATABASES = {
 }
 
 
+# ----------------------------------------------
+# 🔑 تحقق من كلمات المرور
+# ----------------------------------------------
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
 
-LANGUAGE_CODE = 'ar'            # اللغة العربية
-TIME_ZONE = 'Asia/Riyadh'       # المنطقة الزمنية: الرياض
+# ----------------------------------------------
+# 🌍 إعداد اللغة والمنطقة الزمنية
+# ----------------------------------------------
+LANGUAGE_CODE = 'ar'           # اللغة الافتراضية: العربية
+TIME_ZONE = 'Asia/Riyadh'      # المنطقة الزمنية: الرياض
 USE_I18N = True
 USE_L10N = True
 USE_TZ = True
 
 
-STATIC_URL = 'static/'
+# ----------------------------------------------
+# 🧱 إعداد الملفات الثابتة (Static Files)
+# ----------------------------------------------
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [
-    BASE_DIR / "static",
+    BASE_DIR / 'static',        # ملفات static أثناء التطوير
 ]
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # لجمع الملفات عند النشر
 
 
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# ----------------------------------------------
+# 🗂️ إعداد الملفات المرفوعة (Media Files)
+# ----------------------------------------------
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
+
+# ----------------------------------------------
+# 👥 إعداد المستخدم المخصص (Custom User Model)
+# ----------------------------------------------
 AUTH_USER_MODEL = 'accounts.User'
+
+
+# ----------------------------------------------
+# 🧾 الإعداد الافتراضي للمفاتيح التلقائية
+# ----------------------------------------------
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
