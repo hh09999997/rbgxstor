@@ -31,6 +31,10 @@
       color: #d4af37;
     }
 
+    .actions a {
+      text-decoration: none;
+    }
+
     .actions button {
       background-color: #d4af37;
       border: none;
@@ -40,6 +44,7 @@
       border-radius: 30px;
       cursor: pointer;
       transition: background 0.3s;
+      margin-left: 10px;
     }
 
     .actions button:hover {
@@ -59,7 +64,12 @@
   </nav>
 
   <div class="actions">
-    <button>تسجيل الدخول</button>
-    <button>إنشاء حساب</button>
+    <!-- ✅ الأزرار الجديدة التي توجه لقوالب تسجيل الدخول وإنشاء الحساب -->
+    <a href="{% url 'login' %}">
+      <button>تسجيل الدخول</button>
+    </a>
+    <a href="{% url 'register' %}">
+      <button>إنشاء حساب</button>
+    </a>
   </div>
 </header>
