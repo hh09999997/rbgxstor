@@ -15,6 +15,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+INSTALLED_APPS = [
+    ...
+    'dashboard',   # أو shop حسب المكان الحقيقي للنماذج
+]
 
 
     'accounts',      # إدارة المستخدمين والحسابات
