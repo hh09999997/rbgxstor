@@ -1,26 +1,11 @@
-
-
-
-
 from pathlib import Path
 import os
 
-
-
-
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-
-
-
 
 SECRET_KEY = 'django-insecure-=z9#3a7fi2-(2avvg@a*m3)i#m8tp1n9)8we8@+dmnekcrlj!5'
 DEBUG = True
 ALLOWED_HOSTS = []
-
-
-
-
 
 INSTALLED_APPS = [
 
@@ -36,10 +21,6 @@ INSTALLED_APPS = [
     'dashboard',     # لوحة التحكم والتحليلات
 ]
 
-
-
-
-
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -51,15 +32,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-
-
-
-
 ROOT_URLCONF = 'rbgx.urls'
-
-
-
-
 
 TEMPLATES = [
     {
@@ -77,15 +50,7 @@ TEMPLATES = [
     },
 ]
 
-
-
-
-
 WSGI_APPLICATION = 'rbgx.wsgi.application'
-
-
-
-
 
 DATABASES = {
     'default': {
@@ -94,10 +59,6 @@ DATABASES = {
     }
 }
 
-
-
-
-
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -105,19 +66,11 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-
-
-
-
 LANGUAGE_CODE = 'ar'           # اللغة الافتراضية: العربية
 TIME_ZONE = 'Asia/Riyadh'      # المنطقة الزمنية: الرياض
 USE_I18N = True
 USE_L10N = True
 USE_TZ = True
-
-
-
-
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [
@@ -125,13 +78,21 @@ STATICFILES_DIRS = [
 ]
 STATIC_ROOT = BASE_DIR / 'staticfiles'  # لجمع الملفات عند النشر
 
-
-
-
-
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+import cloudinary
+import cloudinary.uploader
+import cloudinary.api
+
+cloudinary.config(
+    cloud_name="dxzjjpwko",
+    api_key="247332535525484",
+    api_secret="iMypGMJQ_yaZe_QCxk5s5FWzzFQ",
+    secure=True
+)
+
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
 
 
