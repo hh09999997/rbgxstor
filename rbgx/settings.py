@@ -32,7 +32,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    # ☁️ Cloudinary
+    # ☁️ Cloudinary لتخزين الوسائط
     'cloudinary',
     'cloudinary_storage',
 
@@ -66,7 +66,7 @@ ROOT_URLCONF = 'rbgx.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],   # مجلد القوالب العام
+        'DIRS': [BASE_DIR / 'templates'],   # القوالب العامة للموقع
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -85,7 +85,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'rbgx.wsgi.application'
 
 # ----------------------------------------------
-# 🗄️ إعداد قاعدة البيانات
+# 🗄️ إعداد قاعدة البيانات (SQLite)
 # ----------------------------------------------
 DATABASES = {
     'default': {
@@ -120,7 +120,7 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',        # ملفات static أثناء التطوير
 ]
-STATIC_ROOT = BASE_DIR / 'staticfiles'  # لجمع الملفات عند النشر
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # لجمع الملفات عند النشر (collectstatic)
 
 # ----------------------------------------------
 # 🗂️ إعداد الملفات المرفوعة (Media Files)
@@ -138,11 +138,11 @@ cloudinary.config(
     secure=True
 )
 
-# تخزين الوسائط مباشرة على Cloudinary
+# ✅ جعل Django يرفع الملفات إلى Cloudinary تلقائيًا
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
 # ----------------------------------------------
-# 👥 إعداد المستخدم المخصص (Custom User Model)
+# 👥 نموذج المستخدم المخصص (Custom User Model)
 # ----------------------------------------------
 AUTH_USER_MODEL = 'accounts.User'
 
